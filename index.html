@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vulnera es una aplicación web para buscar y consultar vulnerabilidades.">
+    <title>Vulnera</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.svg" alt="Logotipo de Vulnera" width="50">
+            <h1>Vulnera</h1>
+        </div>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#vulnerabilidades">Vulnerabilidades</a></li>
+                <li><a href="#informacion">Información</a></li>
+            </ul>
+        </nav>
+        <button type="button" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+        <button type="button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <h2>Buscar CVE</h2>
+            <p>Busca.<span class="highlight">Filtra.</span> Entiende.</p>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Críticas</h3>
+                <p id="critical-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Altas</h3>
+                <p id="high-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Medias</h3>
+                <p id="medium-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Bajas</h3>
+                <p id="low-count">0</p>
+            </div>
+        </div>
+        </section>
+
+    <section class="filters">
+        <h2>Filtros de búsqueda</h2>
+        <button type="button" id="filters-toggle" aria-expanded="true" aria-controls="search-form">Mostrar/Ocultar Filtros</button>
+    <form id="search-form" aria-label="Formulario de búsqueda de CVE">
+        <label for="cve-id">Identificador CVE</label>
+        <input type="text" id="cve-id" name="cve" placeholder="Ingrese un CVE (ej. CVE-2021-34527)" pattern="CVE-[0-9]{4}-[0-9]{4,}" title="Introduce un identificador válido. Ejemplo: CVE-2021-34527">
+        <label for="keyword">Palabra clave</label>
+        <input type="text" id="keyword" name="keyword" placeholder="Apache, Windows, Linux">
+        <label for="severity">Severidad</label>
+        <select id="severity" name="severity">
+        <option value="">Todas</option>
+        <option value="critical">Crítica</option>
+        <option value="high">Alta</option>
+        <option value="medium">Media</option>
+        <option value="low">Baja</option>
+        </select>
+        <button type="submit" id="search-button">BUSCAR VULNERABILIDADES</button>
+    </form>
+    </section>
+
+    <section class="table" id="vulnerabilidades">
+        <h2>Vulnerabilidades</h2>
+        <p id="results-count">0 resultados</p>
+        <p id="status-message" role="status"></p>
+        <table id="results-table" aria-label="Tabla de resultados de búsqueda de CVE">
+            <thead>
+                <tr>
+                    <th scope="col">Identificador</th>
+                    <th scope="col">Severidad</th>
+                    <th scope="col">CVSS</th>
+                    <th scope="col">Detalles</th>
+                </tr>
+            </thead>
+            <tbody id="results-body">
+                <tr>
+                    <td colspan="4">Realiza una búsqueda para consultar vulnerabilidades.</td>
+                </tr>
+                <!-- Los resultados se insertarán aquí dinámicamente -->
+            </tbody>
+        </table>
+    </section>
+
+    <section class="about" id="informacion">
+        <h2>Sobre Vulnera</h2>
+        <p><strong>Vulnera es una aplicación web diseñada para facilitar la búsqueda y consulta de vulnerabilidades informáticas.</strong></p>
+        <p>Los datos se obtienen de la National Vulnerability Database (NVD).</p>
+        <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗ </a>
+    </section>
+    </main>
+
+    <footer class="footer">
+    <p>Vulnera &copy; 2026 Ionut Sebastian Cristea Proyecto ASIR - La Salle. <a href="https://github.com/seseby/Vulnera" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </footer>
+
+</body>
+
+</html>
