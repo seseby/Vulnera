@@ -65,7 +65,13 @@ searchForm.onsubmit = function(event) {
 async function obtenerVulnerabilidades() {
     var respuesta = await fetch('/api/lastvulnerabilities');
     var datos = await respuesta.json();
-    console.log(datos);
+
+    for (var i = 0; i < datos.length; i++) {
+        console.log(datos[i].id);
+        console.log(datos[i].aliases);
+        console.log(datos[i].baseScore);
+    }
 }
 
 obtenerVulnerabilidades();
+
