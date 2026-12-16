@@ -1,0 +1,71 @@
+var themeToggle = document.getElementById('theme-toggle');
+var menuToggle = document.getElementById('menu-toggle');
+var filterToggle = document.getElementById('filters-toggle');
+var searchForm = document.getElementById('search-form');
+var searchButton = document.getElementById('search-button');
+var cveInput = document.getElementById('cve-id');
+var keywordInput = document.getElementById('keyword');
+var severitySelect = document.getElementById('severity');
+var nav = document.querySelector('nav');
+var darkTheme = true;
+var menuOpen = false;
+var filtersOpen = true;
+
+themeToggle.onclick = function() {
+    if (darkTheme === true) {
+        themeToggle.innerHTML = '☀️';
+        document.body.classList.add('light-theme');
+    } 
+    else {
+        themeToggle.innerHTML = '🌙';
+        document.body.classList.remove('light-theme');
+    }
+    darkTheme = !darkTheme;
+};
+
+menuToggle.onclick = function() {
+    if (menuOpen === false) {
+        nav.classList.add('open');
+        menuToggle.innerHTML = '✕';
+    }
+    else {
+        nav.classList.remove('open');
+        menuToggle.innerHTML = '☰';
+    } 
+    menuOpen = !menuOpen;
+    menuToggle.setAttribute('aria-expanded', menuOpen);
+};
+
+filterToggle.onclick = function() {
+    if (filtersOpen === true) {
+        searchForm.hidden = true;
+        filterToggle.innerHTML = 'Mostrar filtros';
+    }
+    else {
+        searchForm.hidden = false;
+        filterToggle.innerHTML = 'Ocultar filtros';
+    }
+    filtersOpen = !filtersOpen
+    filterToggle.setAttribute('aria-expanded', filtersOpen);
+}
+
+searchForm.onsubmit = function(event) {
+    event.preventDefault();
+
+    var cve = cveInput.value;
+    var keyword = keywordInput.value;
+    var severity = severitySelect.value;
+
+    console.log(cve);
+    console.log(keyword);
+    console.log(severity);
+
+};
+
+async function obtenerVulnerabilidades() {
+    var respuesta = await fetch('/api/lastvulnerabilities');
+    var datos = await respuesta.json();
+    console.log(datos);
+}
+
+obtenerVulnerabilidades();
