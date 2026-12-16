@@ -75,6 +75,10 @@ searchForm.onsubmit = function(event) {
 
 };
 
+severitySelect.onchange = function() {
+    searchForm.requestSubmit();
+};
+
 async function obtenerVulnerabilidades(texto = '', severity = '') {
     var url = '/api/search?page=0&size=50&text=' + encodeURIComponent(texto);
 
