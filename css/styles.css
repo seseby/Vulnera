@@ -570,9 +570,18 @@ td:first-child:not([colspan]) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .about-details > div:last-child {
+   .about-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-large);
     border-top: 1px solid var(--border-color);
-    padding-top: var(--space-medium);
+    padding-top: var(--space-large);
+    align-items: start;
+}
+
+    .about-details > div:last-child {
+        border-top: none;
+        padding-top: 0;
     }
 }
 
