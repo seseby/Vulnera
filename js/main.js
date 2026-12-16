@@ -7,7 +7,7 @@ var cveInput = document.getElementById('cve-id');
 var keywordInput = document.getElementById('keyword');
 var severitySelect = document.getElementById('severity');
 var nav = document.querySelector('nav');
-var resultsBody = document.getElementById('results=body');
+var resultsBody = document.getElementById('results-body');
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
