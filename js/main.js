@@ -148,7 +148,12 @@ async function obtenerVulnerabilidades(texto = '', severity = '') {
         celdaCVSS.textContent = datos[i].baseScore;
         fila.appendChild(celdaCVSS);
         var celdaDetalles = document.createElement('td');
-        celdaDetalles.textContent = "Ver detalles";
+        var enlace = document.createElement('a');
+        enlace.textContent = 'Ver detalles';
+        enlace.href = 'https://euvd.enisa.europa.eu/vulnerability/' + datos[i].id;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener noreferrer';
+        celdaDetalles.appendChild(enlace);
         fila.appendChild(celdaDetalles);
         resultsBody.appendChild(fila);
     }
