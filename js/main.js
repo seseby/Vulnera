@@ -66,10 +66,12 @@ searchForm.onsubmit = function(event) {
     console.log(keyword);
     console.log(severity);
 
+    obtenerVulnerabilidades(cve);
+
 };
 
-async function obtenerVulnerabilidades() {
-    var respuesta = await fetch('/api/search?page=0&size=50');
+async function obtenerVulnerabilidades(cve = '') {
+    var respuesta = await fetch('/api/search?page=0&size=50&text=' + encodeURIComponent(cve));
     var resultado = await respuesta.json();
     var datos = resultado.items;
     resultsBody.innerHTML = '';
