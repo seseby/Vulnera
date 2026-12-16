@@ -13,98 +13,167 @@
 <body>
     <header>
         <div class="logo">
-            <img src="img/logo.svg" alt="Logotipo de Vulnera" width="50">
+            <img src="img/logo.svg" alt="Logotipo de Vulnera" width="64">
             <h1>Vulnera</h1>
         </div>
-        <nav aria-label="Navegación principal">
+        <nav id="main-nav" aria-label="Navegación principal">
             <ul>
-                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#inicio" aria-current="location">Inicio</a></li>
                 <li><a href="#vulnerabilidades">Vulnerabilidades</a></li>
                 <li><a href="#informacion">Información</a></li>
             </ul>
         </nav>
         <button type="button" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
-        <button type="button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <button type="button" id="menu-toggle" aria-label="Menú de navegación" aria-expanded="true" aria-controls="main-nav">☰</button>
     </header>
 
     <main>
         <section class="hero" id="inicio">
             <h2>Buscar CVE</h2>
-            <p>Busca.<span class="highlight">Filtra.</span> Entiende.</p>
-        <div class="stats">
-            <div class="stat-card">
-                <h3>Críticas</h3>
-                <p id="critical-count">0</p>
+            <p>Busca <span class="highlight">Filtra</span> Entiende</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Críticas</h3>
+                    <p id="critical-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Altas</h3>
+                    <p id="high-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Medias</h3>
+                    <p id="medium-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Bajas</h3>
+                    <p id="low-count">0</p>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3>Altas</h3>
-                <p id="high-count">0</p>
-            </div>
-            <div class="stat-card">
-                <h3>Medias</h3>
-                <p id="medium-count">0</p>
-            </div>
-            <div class="stat-card">
-                <h3>Bajas</h3>
-                <p id="low-count">0</p>
-            </div>
-        </div>
         </section>
 
-    <section class="filters">
-        <h2>Filtros de búsqueda</h2>
-        <button type="button" id="filters-toggle" aria-expanded="true" aria-controls="search-form">Mostrar/Ocultar Filtros</button>
-    <form id="search-form" aria-label="Formulario de búsqueda de CVE">
-        <label for="cve-id">Identificador CVE</label>
-        <input type="text" id="cve-id" name="cve" placeholder="Ingrese un CVE (ej. CVE-2021-34527)" pattern="CVE-[0-9]{4}-[0-9]{4,}" title="Introduce un identificador válido. Ejemplo: CVE-2021-34527">
-        <label for="keyword">Palabra clave</label>
-        <input type="text" id="keyword" name="keyword" placeholder="Apache, Windows, Linux">
-        <label for="severity">Severidad</label>
-        <select id="severity" name="severity">
-        <option value="">Todas</option>
-        <option value="critical">Crítica</option>
-        <option value="high">Alta</option>
-        <option value="medium">Media</option>
-        <option value="low">Baja</option>
-        </select>
-        <button type="submit" id="search-button">BUSCAR VULNERABILIDADES</button>
-    </form>
-    </section>
+        <section class="filters">
+            <h2>Filtros de búsqueda</h2>
+            <button type="button" id="filters-toggle" aria-expanded="true" aria-controls="search-form">Mostrar/Ocultar filtros</button>
 
-    <section class="table" id="vulnerabilidades">
-        <h2>Vulnerabilidades</h2>
-        <p id="results-count">0 resultados</p>
-        <p id="status-message" role="status"></p>
-        <table id="results-table" aria-label="Tabla de resultados de búsqueda de CVE">
-            <thead>
-                <tr>
-                    <th scope="col">Identificador</th>
-                    <th scope="col">Severidad</th>
-                    <th scope="col">CVSS</th>
-                    <th scope="col">Detalles</th>
-                </tr>
-            </thead>
-            <tbody id="results-body">
-                <tr>
-                    <td colspan="4">Realiza una búsqueda para consultar vulnerabilidades.</td>
-                </tr>
-                <!-- Los resultados se insertarán aquí dinámicamente -->
-            </tbody>
-        </table>
-    </section>
+            <form id="search-form" aria-label="Formulario de búsqueda de CVE">
+                <label for="cve-id">Identificador CVE</label>
+                <input type="text" id="cve-id" name="cve" placeholder="Ej. CVE-2021-34527" pattern="CVE-[0-9]{4}-[0-9]{4,}" title="Introduce un identificador válido. Ejemplo: CVE-2021-34527">
 
-    <section class="about" id="informacion">
-        <h2>Sobre Vulnera</h2>
-        <p><strong>Vulnera es una aplicación web diseñada para facilitar la búsqueda y consulta de vulnerabilidades informáticas.</strong></p>
-        <p>Los datos se obtienen de la National Vulnerability Database (NVD).</p>
-        <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗ </a>
-    </section>
+                <label for="keyword">Palabra clave</label>
+                <input type="text" id="keyword" name="keyword" placeholder="Apache, Windows, Linux">
+
+                <label for="severity">Severidad</label>
+                <select id="severity" name="severity">
+                    <option value="">Todas</option>
+                    <option value="critical">Crítica</option>
+                    <option value="high">Alta</option>
+                    <option value="medium">Media</option>
+                    <option value="low">Baja</option>
+                </select>
+
+                <button type="submit" id="search-button">BUSCAR VULNERABILIDADES</button>
+            </form>
+        </section>
+
+        <section class="table" id="vulnerabilidades">
+            <h2>Vulnerabilidades</h2>
+            <p id="results-count">0 resultados</p>
+            <p id="status-message" role="status"></p>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Resultados de vulnerabilidades">
+                <table id="results-table" aria-label="Tabla de resultados de búsqueda de CVE">
+                    <thead>
+                        <tr>
+                            <th scope="col">Identificador</th>
+                            <th scope="col">Severidad</th>
+                            <th scope="col">CVSS</th>
+                            <th scope="col">Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <tr>
+                            <td colspan="4">Realiza una búsqueda para consultar vulnerabilidades.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="about" id="informacion">
+            <h2>Sobre Vulnera</h2>
+            <p>Vulnera es una plataforma de consulta de vulnerabilidades informáticas diseñada para facilitar el acceso a información de ciberseguridad de forma sencilla, rápida y accesible.</p>
+
+            <div class="about-features">
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <circle cx="10" cy="10" r="6" />
+                        <path d="M14.5 14.5L20 20" />
+                    </svg>
+                    <h3>Busca</h3>
+                    <p>Localiza vulnerabilidades mediante su identificador CVE o palabras clave.</p>
+                </div>
+
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M3 4H21L15 12V19L9 16V12Z" />
+                    </svg>
+                    <h3>Filtra</h3>
+                    <p>Clasifica las vulnerabilidades según su nivel de severidad.</p>
+                </div>
+
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3L20 6V12C20 16 16 19 12 21C8 19 4 16 4 12V6Z" />
+                        <path d="M8 12L11 15L16 10" />
+                    </svg>
+                    <h3>Entiende</h3>
+                    <p>Consulta su puntuación CVSS y accede a información oficial.</p>
+                </div>
+            </div>
+
+            <div>
+    <div class="source-header">
+        <img src="img/eu.svg" alt="Bandera de la Unión Europea">
+        <div>
+            <h3>Fuente de información</h3>
+            <span>European Union Vulnerability Database</span>
+        </div>
+    </div>
+
+    <p>Los datos proceden de la European Union Vulnerability
+        Database (EUVD), gestionada por la Agencia de la Unión
+        Europea para la Ciberseguridad (ENISA).</p>
+
+    <a href="https://euvd.enisa.europa.eu/"
+        target="_blank" rel="noopener noreferrer">
+        Consultar fuente oficial ↗
+    </a>
+</div>
+
+                <div>
+                    <h3>Tecnologías utilizadas</h3>
+                    <ul class="technologies">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>EUVD API</li>
+                        <li>GitHub</li>
+                        <li>Vercel</li>
+                    </ul>
+                    <p>Desarrollado con tecnologías web nativas, sin frameworks.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
-    <p>Vulnera &copy; 2026 Ionut Sebastian Cristea Proyecto ASIR - La Salle. <a href="https://github.com/seseby/Vulnera" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <h2>Vulnera</h2>
+        <p>Desarrollado por Ionut Sebastian Cristea</p>
+        <p>Proyecto académico ASIR · La Salle · 2026</p>
+        <a href="https://github.com/seseby/vulnera" target="_blank" rel="noopener noreferrer">Repositorio GitHub ↗</a>
+        <p class="copyright">&copy; 2026 Vulnera</p>
     </footer>
 
 </body>
-
 </html>
