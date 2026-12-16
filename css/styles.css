@@ -383,6 +383,26 @@ td:first-child:not([colspan]) {
     font-family: var(--font-mono);
 }
 
+td.critical {
+    color: var(--severity-critical-color);
+    font-weight: bold;
+}
+
+td.high {
+    color: var(--severity-high-color);
+    font-weight: bold;
+}
+
+td.medium {
+    color: var(--severity-medium-color);
+    font-weight: bold;
+}
+
+td.low {
+    color: var(--severity-low-color);
+    font-weight: bold;
+}
+
 .about {
     padding: var(--space-medium) 0;
 }

@@ -104,6 +104,18 @@ async function obtenerVulnerabilidades() {
         fila.appendChild(celdaId);
         var celdaSeveridad = document.createElement('td');
         celdaSeveridad.textContent = severidad;
+        if (severidad === 'Crítica') {
+            celdaSeveridad.classList.add('critical');
+        }
+        else if (severidad === 'Alta') {
+            celdaSeveridad.classList.add('high');
+        }
+        else if (severidad === 'Media') {
+            celdaSeveridad.classList.add('medium');
+        }
+        else if (severidad === 'Baja') {
+            celdaSeveridad.classList.add('low');
+        }
         fila.appendChild(celdaSeveridad);
         var celdaCVSS = document.createElement('td');
         celdaCVSS.textContent = datos[i].baseScore;
