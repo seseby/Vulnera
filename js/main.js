@@ -8,6 +8,11 @@ var keywordInput = document.getElementById('keyword');
 var severitySelect = document.getElementById('severity');
 var nav = document.querySelector('nav');
 var resultsBody = document.getElementById('results-body');
+var criticalCount = document.getElementById('critical-count');
+var highCount = document.getElementById('high-count');
+var mediumCount = document.getElementById('medium-count');
+var lowCount = document.getElementById('low-count');
+var resultsCount = document.getElementById('results-count');
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
@@ -67,9 +72,27 @@ async function obtenerVulnerabilidades() {
     var respuesta = await fetch('/api/lastvulnerabilities');
     var datos = await respuesta.json();
     resultsBody.innerHTML = '';
+    var criticas = 0;
+    var altas = 0;
+    var medias = 0;
+    var bajas = 0;
 
     for (var i = 0; i < datos.length; i++) {
         var severidad = obtenerSeveridad(datos[i].baseScore);
+
+        if (severidad === 'Crítica') {
+            criticas++;
+        }
+        else if (severidad === 'Alta') {
+            altas++;
+        }
+        else if (severidad === 'Media') {
+            medias++;
+        }
+        else if (severidad === 'Baja') {
+            bajas++;
+        }
+
         console.log(datos[i].id);
         console.log(datos[i].aliases);
         console.log(datos[i].baseScore);
@@ -90,6 +113,12 @@ async function obtenerVulnerabilidades() {
         fila.appendChild(celdaDetalles);
         resultsBody.appendChild(fila);
     }
+
+    criticalCount.textContent = criticas;
+    highCount.textContent = altas;
+    mediumCount.textContent = medias;
+    lowCount.textContent = bajas;
+    resultsCount.textContent = datos.length + ' resultados';
 }
 
 obtenerVulnerabilidades();
