@@ -66,7 +66,12 @@ searchForm.onsubmit = function(event) {
     console.log(keyword);
     console.log(severity);
 
-    obtenerVulnerabilidades(cve);
+    if (cve !== '') {
+        obtenerVulnerabilidades(cve);
+    }
+    else {
+        obtenerVulnerabilidades(keyword);
+    }
 
 };
 
