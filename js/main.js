@@ -66,6 +66,7 @@ searchForm.onsubmit = function(event) {
 async function obtenerVulnerabilidades() {
     var respuesta = await fetch('/api/lastvulnerabilities');
     var datos = await respuesta.json();
+    resultsBody.innerHTML = '';
 
     for (var i = 0; i < datos.length; i++) {
         var severidad = obtenerSeveridad(datos[i].baseScore);
@@ -75,12 +76,19 @@ async function obtenerVulnerabilidades() {
         console.log(severidad);
 
         var fila = document.createElement('tr');
-        var celda = document.createElement('td');
+        var celdaId = document.createElement('td');
         celdaId.textContent = datos[i].id;
-        fila.appendChild(celdaId, celdaSeveridad);
+        fila.appendChild(celdaId);
         var celdaSeveridad = document.createElement('td');
         celdaSeveridad.textContent = severidad;
         fila.appendChild(celdaSeveridad);
+        var celdaCVSS = document.createElement('td');
+        celdaCVSS.textContent = datos[i].baseScore;
+        fila.appendChild(celdaCVSS);
+        var celdaDetalles = document.createElement('td');
+        celdaDetalles.textContent = "Ver detalles";
+        fila.appendChild(celdaDetalles);
+        resultsBody.appendChild(fila);
     }
 }
 
