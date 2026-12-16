@@ -67,16 +67,31 @@ searchForm.onsubmit = function(event) {
     console.log(severity);
 
     if (cve !== '') {
-        obtenerVulnerabilidades(cve);
+        obtenerVulnerabilidades(cve, severity);
     }
     else {
-        obtenerVulnerabilidades(keyword);
+        obtenerVulnerabilidades(keyword, severity);
     }
 
 };
 
-async function obtenerVulnerabilidades(texto = '') {
-    var respuesta = await fetch('/api/search?page=0&size=50&text=' + encodeURIComponent(texto));
+async function obtenerVulnerabilidades(texto = '', severity = '') {
+    var url = '/api/search?page=0&size=50&text=' + encodeURIComponent(texto);
+
+    if (severity === 'critical') {
+        url = url + '&fromScore=9&toScore=10';
+    }
+    else if (severity === 'high') {
+        url = url + '&fromScore=7&toScore=8.9';
+    }
+    else if (severity === 'medium') {
+        url = url + '&fromScore=4&toScore=6.9';
+    }
+    else if (severity === 'low') {
+        url = url + '&fromScore=0.1&toScore=3.9';
+    }
+
+    var respuesta = await fetch(url);
     var resultado = await respuesta.json();
     var datos = resultado.items;
     resultsBody.innerHTML = '';
@@ -138,7 +153,7 @@ async function obtenerVulnerabilidades(texto = '') {
     highCount.textContent = altas;
     mediumCount.textContent = medias;
     lowCount.textContent = bajas;
-    resultsCount.textContent = datos.length + ' resultados';
+   resultsCount.textContent = 'Mostrando ' + datos.length + ' de ' + resultado.total + ' resultados';
 }
 
 obtenerVulnerabilidades();
