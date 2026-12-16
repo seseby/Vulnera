@@ -69,8 +69,9 @@ searchForm.onsubmit = function(event) {
 };
 
 async function obtenerVulnerabilidades() {
-    var respuesta = await fetch('/api/lastvulnerabilities');
-    var datos = await respuesta.json();
+    var respuesta = await fetch('/api/search?page=0&size=50');
+    var resultado = await respuesta.json();
+    var datos = resultado.items;
     resultsBody.innerHTML = '';
     var criticas = 0;
     var altas = 0;
