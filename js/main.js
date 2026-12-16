@@ -70,8 +70,8 @@ searchForm.onsubmit = function(event) {
 
 };
 
-async function obtenerVulnerabilidades(cve = '') {
-    var respuesta = await fetch('/api/search?page=0&size=50&text=' + encodeURIComponent(cve));
+async function obtenerVulnerabilidades(texto = '') {
+    var respuesta = await fetch('/api/search?page=0&size=50&text=' + encodeURIComponent(texto));
     var resultado = await respuesta.json();
     var datos = resultado.items;
     resultsBody.innerHTML = '';
