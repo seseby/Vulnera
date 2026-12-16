@@ -7,6 +7,7 @@ var cveInput = document.getElementById('cve-id');
 var keywordInput = document.getElementById('keyword');
 var severitySelect = document.getElementById('severity');
 var nav = document.querySelector('nav');
+var resultsBody = document.getElementById('results=body');
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
@@ -67,11 +68,43 @@ async function obtenerVulnerabilidades() {
     var datos = await respuesta.json();
 
     for (var i = 0; i < datos.length; i++) {
+        var severidad = obtenerSeveridad(datos[i].baseScore);
         console.log(datos[i].id);
         console.log(datos[i].aliases);
         console.log(datos[i].baseScore);
+        console.log(severidad);
+
+        var fila = document.createElement('tr');
+        var celda = document.createElement('td');
+        celdaId.textContent = datos[i].id;
+        fila.appendChild(celdaId, celdaSeveridad);
+        var celdaSeveridad = document.createElement('td');
+        celdaSeveridad.textContent = severidad;
+        fila.appendChild(celdaSeveridad);
     }
 }
 
 obtenerVulnerabilidades();
+
+function obtenerSeveridad(score) {
+    if (score === null || score === undefined || score < 0 || score > 10) {
+        return 'Sin clasificar';
+    }
+    else if (score >= 9) {
+        return 'Crítica';
+    }
+    else if (score >= 7) {
+        return 'Alta';
+    }
+    else if (score >= 4) {
+        return 'Media';
+    }
+    else if (score > 0) {
+        return 'Baja';
+    }
+    else if (score === 0) {
+        return 'Ninguna';
+    }
+    return 'Sin clasificar';
+}
 
