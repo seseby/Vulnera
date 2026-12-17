@@ -16,13 +16,13 @@ var resultsCount = document.getElementById("results-count");
 var statusMessage = document.getElementById("status-message");
 var prevPage = document.getElementById("prev-page");
 var nextPage = document.getElementById("next-page");
-var infoPage = document.getElementById("info-page");
+var infoPage = document.getElementById("page-info");
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
 var paginaActual = 0;
 var totalPaginas = 0;
-var resultadosPaginas = 0;
+var resultadosPaginas = 50;
 var textoActual = "";
 var severidadActual = "";
 
@@ -89,6 +89,18 @@ severitySelect.onchange = function () {
   searchForm.requestSubmit();
 };
 
+prevPage.onclick = function () {
+    if (paginaActual > 0) {
+        obtenerVulnerabilidades(textoActual, severidadActual, paginaActual - 1);
+    }
+};
+
+nextPage.onclick = function () {
+    if (paginaActual + 1 < totalPaginas) {
+        obtenerVulnerabilidades(textoActual, severidadActual, paginaActual + 1);
+    }
+};
+
 async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
   if (searchButton.disabled === true) {
     return;
@@ -96,8 +108,8 @@ async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
   statusMessage.textContent = "Cargando vulnerabilidades...";
   searchButton.disabled = true;
   severitySelect.disabled = true;
-  prevPage = true;
-  nextPage = true;
+  prevPage.disabled = true;
+  nextPage.disabled = true;
 
   try {
     var url =
