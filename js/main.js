@@ -1,122 +1,109 @@
-var themeToggle = document.getElementById('theme-toggle');
-var menuToggle = document.getElementById('menu-toggle');
-var filterToggle = document.getElementById('filters-toggle');
-var searchForm = document.getElementById('search-form');
-var searchButton = document.getElementById('search-button');
-var cveInput = document.getElementById('cve-id');
-var keywordInput = document.getElementById('keyword');
-var severitySelect = document.getElementById('severity');
-var nav = document.querySelector('nav');
-var resultsBody = document.getElementById('results-body');
-var criticalCount = document.getElementById('critical-count');
-var highCount = document.getElementById('high-count');
-var mediumCount = document.getElementById('medium-count');
-var lowCount = document.getElementById('low-count');
-var resultsCount = document.getElementById('results-count');
-var statusMessage = document.getElementById('status-message');
+var themeToggle = document.getElementById("theme-toggle");
+var menuToggle = document.getElementById("menu-toggle");
+var filterToggle = document.getElementById("filters-toggle");
+var searchForm = document.getElementById("search-form");
+var searchButton = document.getElementById("search-button");
+var cveInput = document.getElementById("cve-id");
+var keywordInput = document.getElementById("keyword");
+var severitySelect = document.getElementById("severity");
+var nav = document.querySelector("nav");
+var resultsBody = document.getElementById("results-body");
+var criticalCount = document.getElementById("critical-count");
+var highCount = document.getElementById("high-count");
+var mediumCount = document.getElementById("medium-count");
+var lowCount = document.getElementById("low-count");
+var resultsCount = document.getElementById("results-count");
+var statusMessage = document.getElementById("status-message");
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
 
-themeToggle.onclick = function() {
-    if (darkTheme === true) {
-        themeToggle.innerHTML = '☀️';
-        document.body.classList.add('light-theme');
-    } 
-    else {
-        themeToggle.innerHTML = '🌙';
-        document.body.classList.remove('light-theme');
-    }
-    darkTheme = !darkTheme;
+themeToggle.onclick = function () {
+  if (darkTheme === true) {
+    themeToggle.innerHTML = "☀️";
+    document.body.classList.add("light-theme");
+  } else {
+    themeToggle.innerHTML = "🌙";
+    document.body.classList.remove("light-theme");
+  }
+  darkTheme = !darkTheme;
 };
 
-menuToggle.onclick = function() {
-    if (menuOpen === false) {
-        nav.classList.add('open');
-        menuToggle.innerHTML = '✕';
-    }
-    else {
-        nav.classList.remove('open');
-        menuToggle.innerHTML = '☰';
-    } 
-    menuOpen = !menuOpen;
-    menuToggle.setAttribute('aria-expanded', menuOpen);
+menuToggle.onclick = function () {
+  if (menuOpen === false) {
+    nav.classList.add("open");
+    menuToggle.innerHTML = "✕";
+  } else {
+    nav.classList.remove("open");
+    menuToggle.innerHTML = "☰";
+  }
+  menuOpen = !menuOpen;
+  menuToggle.setAttribute("aria-expanded", menuOpen);
 };
 
-filterToggle.onclick = function() {
-    if (filtersOpen === true) {
-        searchForm.hidden = true;
-        filterToggle.innerHTML = 'Mostrar filtros';
-    }
-    else {
-        searchForm.hidden = false;
-        filterToggle.innerHTML = 'Ocultar filtros';
-    }
-    filtersOpen = !filtersOpen
-    filterToggle.setAttribute('aria-expanded', filtersOpen);
-}
-
-searchForm.onsubmit = function(event) {
-    event.preventDefault();
-
-    var cve = cveInput.value;
-    var keyword = keywordInput.value;
-    var severity = severitySelect.value;
-
-    console.log(cve);
-    console.log(keyword);
-    console.log(severity);
-
-    if (cve !== '') {
-        obtenerVulnerabilidades(cve, severity);
-    }
-    else {
-        obtenerVulnerabilidades(keyword, severity);
-    }
-
+filterToggle.onclick = function () {
+  if (filtersOpen === true) {
+    searchForm.hidden = true;
+    filterToggle.innerHTML = "Mostrar filtros";
+  } else {
+    searchForm.hidden = false;
+    filterToggle.innerHTML = "Ocultar filtros";
+  }
+  filtersOpen = !filtersOpen;
+  filterToggle.setAttribute("aria-expanded", filtersOpen);
 };
 
-severitySelect.onchange = function() {
-    searchForm.requestSubmit();
+searchForm.onsubmit = function (event) {
+  event.preventDefault();
+
+  var cve = cveInput.value;
+  var keyword = keywordInput.value;
+  var severity = severitySelect.value;
+
+  if (cve !== "") {
+    obtenerVulnerabilidades(cve, severity);
+  } else {
+    obtenerVulnerabilidades(keyword, severity);
+  }
 };
 
-async function obtenerVulnerabilidades(texto = '', severity = '') {
-    if (searchButton.disabled === true) {
-        return;
-    }
-    statusMessage.textContent = 'Cargando vulnerabilidades...';
-    searchButton.disabled = true;
-    severitySelect.disabled = true;
+severitySelect.onchange = function () {
+  searchForm.requestSubmit();
+};
 
-    try { 
-        var url = '/api/search?page=0&size=50&text=' + encodeURIComponent(texto);
+async function obtenerVulnerabilidades(texto = "", severity = "") {
+  if (searchButton.disabled === true) {
+    return;
+  }
+  statusMessage.textContent = "Cargando vulnerabilidades...";
+  searchButton.disabled = true;
+  severitySelect.disabled = true;
 
-    if (severity === 'critical') {
-        url = url + '&fromScore=9&toScore=10';
-    }
-    else if (severity === 'high') {
-        url = url + '&fromScore=7&toScore=8.9';
-    }
-    else if (severity === 'medium') {
-        url = url + '&fromScore=4&toScore=6.9';
-    }
-    else if (severity === 'low') {
-        url = url + '&fromScore=0.1&toScore=3.9';
+  try {
+    var url = "/api/search?page=0&size=50&text=" + encodeURIComponent(texto);
+
+    if (severity === "critical") {
+      url = url + "&fromScore=9&toScore=10";
+    } else if (severity === "high") {
+      url = url + "&fromScore=7&toScore=8.9";
+    } else if (severity === "medium") {
+      url = url + "&fromScore=4&toScore=6.9";
+    } else if (severity === "low") {
+      url = url + "&fromScore=0.1&toScore=3.9";
     }
 
     var respuesta = await fetch(url);
     if (!respuesta.ok) {
-        throw new Error('Error al buscar EUVD')
+      throw new Error("Error al buscar EUVD");
     }
     var resultado = await respuesta.json();
     var datos = resultado.items;
-    resultsBody.innerHTML = '';
+    resultsBody.innerHTML = "";
 
     if (datos.length === 0) {
-        statusMessage.textContent = 'No se han encontrado vulnerabilidades.';
-    }
-    else {
-        statusMessage.textContent = '';
+      statusMessage.textContent = "No se han encontrado vulnerabilidades.";
+    } else {
+      statusMessage.textContent = "";
     }
     var criticas = 0;
     var altas = 0;
@@ -124,97 +111,79 @@ async function obtenerVulnerabilidades(texto = '', severity = '') {
     var bajas = 0;
 
     for (var i = 0; i < datos.length; i++) {
-        var severidad = obtenerSeveridad(datos[i].baseScore);
+      var severidad = obtenerSeveridad(datos[i].baseScore);
 
-        if (severidad === 'Crítica') {
-            criticas++;
-        }
-        else if (severidad === 'Alta') {
-            altas++;
-        }
-        else if (severidad === 'Media') {
-            medias++;
-        }
-        else if (severidad === 'Baja') {
-            bajas++;
-        }
+      if (severidad === "Crítica") {
+        criticas++;
+      } else if (severidad === "Alta") {
+        altas++;
+      } else if (severidad === "Media") {
+        medias++;
+      } else if (severidad === "Baja") {
+        bajas++;
+      }
 
-        console.log(datos[i].id);
-        console.log(datos[i].aliases);
-        console.log(datos[i].baseScore);
-        console.log(severidad);
-
-        var fila = document.createElement('tr');
-        var celdaId = document.createElement('td');
-        celdaId.textContent = datos[i].id;
-        fila.appendChild(celdaId);
-        var celdaSeveridad = document.createElement('td');
-        celdaSeveridad.textContent = severidad;
-        if (severidad === 'Crítica') {
-            celdaSeveridad.classList.add('critical');
-        }
-        else if (severidad === 'Alta') {
-            celdaSeveridad.classList.add('high');
-        }
-        else if (severidad === 'Media') {
-            celdaSeveridad.classList.add('medium');
-        }
-        else if (severidad === 'Baja') {
-            celdaSeveridad.classList.add('low');
-        }
-        fila.appendChild(celdaSeveridad);
-        var celdaCVSS = document.createElement('td');
-        celdaCVSS.textContent = datos[i].baseScore;
-        fila.appendChild(celdaCVSS);
-        var celdaDetalles = document.createElement('td');
-        var enlace = document.createElement('a');
-        enlace.textContent = 'Ver detalles';
-        enlace.href = 'https://euvd.enisa.europa.eu/vulnerability/' + datos[i].id;
-        enlace.target = '_blank';
-        enlace.rel = 'noopener noreferrer';
-        celdaDetalles.appendChild(enlace);
-        fila.appendChild(celdaDetalles);
-        resultsBody.appendChild(fila);
+      var fila = document.createElement("tr");
+      var celdaId = document.createElement("td");
+      celdaId.textContent = datos[i].id;
+      fila.appendChild(celdaId);
+      var celdaSeveridad = document.createElement("td");
+      celdaSeveridad.textContent = severidad;
+      if (severidad === "Crítica") {
+        celdaSeveridad.classList.add("critical");
+      } else if (severidad === "Alta") {
+        celdaSeveridad.classList.add("high");
+      } else if (severidad === "Media") {
+        celdaSeveridad.classList.add("medium");
+      } else if (severidad === "Baja") {
+        celdaSeveridad.classList.add("low");
+      }
+      fila.appendChild(celdaSeveridad);
+      var celdaCVSS = document.createElement("td");
+      celdaCVSS.textContent = datos[i].baseScore;
+      fila.appendChild(celdaCVSS);
+      var celdaDetalles = document.createElement("td");
+      var enlace = document.createElement("a");
+      enlace.textContent = "Ver detalles";
+      enlace.href = "https://euvd.enisa.europa.eu/vulnerability/" + datos[i].id;
+      enlace.target = "_blank";
+      enlace.rel = "noopener noreferrer";
+      celdaDetalles.appendChild(enlace);
+      fila.appendChild(celdaDetalles);
+      resultsBody.appendChild(fila);
     }
 
     criticalCount.textContent = criticas;
     highCount.textContent = altas;
     mediumCount.textContent = medias;
     lowCount.textContent = bajas;
-    resultsCount.textContent = 'Mostrando ' + datos.length + ' de ' + resultado.total + ' resultados';
-    }
-    catch (error) {
-        statusMessage.textContent = 'No se han podido cargar las vulnerabilidades. Inténtalo de nuevo.';
-        console.error(error);
-    }
-    finally {
-        searchButton.disabled = false;
-        severitySelect.disabled = false;
-    }
-    
+    resultsCount.textContent =
+      "Mostrando " + datos.length + " de " + resultado.total + " resultados";
+  } catch (error) {
+    statusMessage.textContent =
+      "No se han podido cargar las vulnerabilidades. Inténtalo de nuevo.";
+    console.error(error);
+  } finally {
+    searchButton.disabled = false;
+    severitySelect.disabled = false;
+  }
 }
 
 obtenerVulnerabilidades();
 
 function obtenerSeveridad(score) {
-    if (score === null || score === undefined || score < 0 || score > 10) {
-        return 'Sin clasificar';
-    }
-    else if (score >= 9) {
-        return 'Crítica';
-    }
-    else if (score >= 7) {
-        return 'Alta';
-    }
-    else if (score >= 4) {
-        return 'Media';
-    }
-    else if (score > 0) {
-        return 'Baja';
-    }
-    else if (score === 0) {
-        return 'Ninguna';
-    }
-    return 'Sin clasificar';
+  if (score === null || score === undefined || score < 0 || score > 10) {
+    return "Sin clasificar";
+  } else if (score >= 9) {
+    return "Crítica";
+  } else if (score >= 7) {
+    return "Alta";
+  } else if (score >= 4) {
+    return "Media";
+  } else if (score > 0) {
+    return "Baja";
+  } else if (score === 0) {
+    return "Ninguna";
+  }
+  return "Sin clasificar";
 }
-
