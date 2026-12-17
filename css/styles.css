@@ -63,6 +63,13 @@ main {
     padding: var(--space-medium);
 }
 
+main > section:not(.intro) {
+    max-width: 87.5rem;
+    width: 100%;
+    margin-inline: auto;
+    min-width: 0;
+}
+
 a {
     color: var(--primary-color);
     text-decoration: none;
@@ -862,10 +869,10 @@ section[id] {
 
 
     .footer {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: var(--space-medium) var(--space-large);
-    text-align: left;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: var(--space-medium) max(var(--space-medium), calc((100% - 87.5rem) / 2));
+        text-align: left;
     }
 
     .footer-logo {
