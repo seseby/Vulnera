@@ -22,7 +22,7 @@ var menuOpen = false;
 var filtersOpen = true;
 var paginaActual = 0;
 var totalPaginas = 0;
-var resultadosPaginas = 50;
+var resultadosPaginas = 20;
 var textoActual = "";
 var severidadActual = "";
 
