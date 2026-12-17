@@ -28,7 +28,27 @@
     </header>
 
     <main>
-        <section class="hero" id="inicio">
+        <section class="intro" id="inicio">
+            <p class="intro-label">BUSCADOR DE VULNERABILIDADES</p>
+            <h2>Explora el mundo de las <span>vulnerabilidades</span></h2>
+
+            <p class="intro-description">
+                Consulta, filtra y analiza vulnerabilidades de seguridad
+                utilizando datos oficiales de la Agencia de la Unión Europea
+                para la Ciberseguridad.
+            </p>
+
+            <a href="#buscador" class="intro-button">
+                Explorar vulnerabilidades
+            </a>
+            <p class="intro-source">
+                <span class="source-dot"></span>
+                    Datos proporcionados por EUVD | ENISA
+            </p>
+        </section>
+        
+
+        <section class="hero">
             <h2>Buscar CVE</h2>
             <p>Busca <span class="highlight">Filtra</span> Entiende</p>
 
@@ -52,7 +72,7 @@
             </div>
         </section>
 
-        <section class="filters">
+        <section class="filters" id="buscador">
             <h2>Filtros de búsqueda</h2>
             <button type="button" id="filters-toggle" aria-expanded="true" aria-controls="search-form">Mostrar/Ocultar filtros</button>
 
@@ -99,7 +119,8 @@
                 </table>
             </div>
         </section>
-
+        <section class="about" id="informacion">
+            <h2>Información sobre Vulnera</h2>
         <div class="about-details">
     <div>
         <div class="source-header">
@@ -133,7 +154,7 @@
         <p>Desarrollado con tecnologías web nativas, sin frameworks.</p>
     </div>
 </div>
-</section>
+        </section>
     </main>
 
     <footer class="footer">

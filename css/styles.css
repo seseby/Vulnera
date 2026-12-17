@@ -109,6 +109,9 @@ header {
     background-color: var(--background-color);
     border-bottom: 1px solid var(--border-color);
     padding: var(--space-medium);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
@@ -171,6 +174,87 @@ header button:hover {
 #theme-toggle {
     margin-left: auto;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 3rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.intro-label {
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15rem;
+}
+
+.intro h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    max-width: 55rem;
+    overflow-wrap: anywhere;
+}
+
+.intro h2 span {
+    color: var(--primary-color);
+}
+
+.intro-description {
+    color: var(--text-muted-color);
+    font-size: 1rem;
+    max-width: 40rem;
+}
+
+.intro-button {
+    background-color: var(--primary-color);
+    color: #000000;
+    padding: var(--space-small) var(--space-large);
+    border-radius: var(--radius);
+    font-weight: 600;
+    justify-content: center;
+    width: 100%;
+    max-width: 20rem;
+    transition: filter var(--transition);
+}
+
+.intro-button:hover {
+    filter: brightness(0.9);
+    text-decoration: none;
+}
+
+.intro-source {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-small);
+    width: 100%;
+    color: var(--text-muted-color);
+    font-size: 0.75rem;
+}
+
+.source-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    flex-shrink: 0;
+}
+
+.light-theme .intro-button {
+    color: #ffffff;
+}
+
+
 
 .hero {
     display: flex;
@@ -327,16 +411,23 @@ input:focus, select:focus {
 
 .table {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--space-small);
     min-width: 0;
     position: relative;
 }
 
+.table h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
 #results-count {
     color: var(--text-muted-color);
-    text-align: right;
+    font-size: 0.875rem;
+    text-align: left;
 }
 
 #status-message, .table-scroll {
@@ -355,14 +446,15 @@ input:focus, select:focus {
 
 #results-table {
     width: 100%;
-    min-width: 30rem;
+    min-width: 22rem;
     border-collapse: collapse;
 }
 
 th, td {
     border-bottom: 1px solid var(--border-color);
-    padding: var(--space-medium);
+    padding: var(--space-small);
     text-align: left;
+    font-size: 0.875rem;
 }
 
 th {
@@ -381,6 +473,7 @@ td[colspan] {
 
 td:first-child:not([colspan]) {
     font-family: var(--font-mono);
+    overflow-wrap: anywhere;
 }
 
 td.critical {
@@ -536,6 +629,10 @@ td.low {
     margin-top: var(--space-small);
 }
 
+section[id] {
+    scroll-margin-top: 7rem;
+}
+
 @media (min-width: 900px) {
     header {
         flex-wrap: nowrap;
@@ -566,6 +663,22 @@ td.low {
 
     #menu-toggle {
         display: none;
+    }
+
+    .intro {
+        padding: 5rem 1rem;
+    }
+
+    .intro h2 {
+        font-size: 3.5rem;
+    }   
+
+    .intro-description {
+        font-size: 1.125rem;
+    }
+
+    .intro-label, .intro-source {
+        font-size: 0.875rem;
     }
 
     .hero h2 {
@@ -603,6 +716,11 @@ td.low {
         margin-top: 0;
     }
 
+    #search-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    }
+
     .about-features {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -619,6 +737,24 @@ td.low {
     .about-details > div:last-child {
         border-top: none;
         padding-top: 0;
+    }
+
+    table {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    #results-count {
+        text-align: right;
+        font-size: 1rem;
+    }
+
+    #results-table {
+        min-width: 30rem;
+    }
+
+    th, td {
+        padding: var(--space-medium);
+        font-size: 1rem;
     }
 }
 
