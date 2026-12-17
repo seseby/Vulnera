@@ -508,6 +508,13 @@ td.low {
     font-weight: bold;
 }
 
+.identifier-euvd {
+    display: block;
+    color: var(--text-muted-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
 .pagination {
     display: flex;
     justify-content: center;

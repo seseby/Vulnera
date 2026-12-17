@@ -164,7 +164,21 @@ async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
       var severidad = obtenerSeveridad(datos[i].baseScore);
       var fila = document.createElement("tr");
       var celdaId = document.createElement("td");
-      celdaId.textContent = datos[i].id;
+      var aliases = datos[i].aliases || "";
+      var cves = aliases.match(/CVE-\d{4}-\d{4,}/g);
+
+      if (cves !== null) {
+        celdaId.textContent = cves.join(", ");
+
+        var identificadorEUVD = document.createElement("span");
+        identificadorEUVD.textContent = datos[i].id;
+        identificadorEUVD.classList.add("identifier-euvd");
+
+        celdaId.appendChild(identificadorEUVD);
+      } else {
+        celdaId.textContent = datos[i].id;
+      }
+
       fila.appendChild(celdaId);
       var celdaSeveridad = document.createElement("td");
       celdaSeveridad.textContent = severidad;
