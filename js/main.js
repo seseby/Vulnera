@@ -13,6 +13,7 @@ var highCount = document.getElementById('high-count');
 var mediumCount = document.getElementById('medium-count');
 var lowCount = document.getElementById('low-count');
 var resultsCount = document.getElementById('results-count');
+var statusMessage = document.getElementById('status-message');
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
@@ -80,7 +81,15 @@ severitySelect.onchange = function() {
 };
 
 async function obtenerVulnerabilidades(texto = '', severity = '') {
-    var url = '/api/search?page=0&size=50&text=' + encodeURIComponent(texto);
+    if (searchButton.disabled === true) {
+        return;
+    }
+    statusMessage.textContent = 'Cargando vulnerabilidades...';
+    searchButton.disabled = true;
+    severitySelect.disabled = true;
+
+    try { 
+        var url = '/api/search?page=0&size=50&text=' + encodeURIComponent(texto);
 
     if (severity === 'critical') {
         url = url + '&fromScore=9&toScore=10';
@@ -96,9 +105,19 @@ async function obtenerVulnerabilidades(texto = '', severity = '') {
     }
 
     var respuesta = await fetch(url);
+    if (!respuesta.ok) {
+        throw new Error('Error al buscar EUVD')
+    }
     var resultado = await respuesta.json();
     var datos = resultado.items;
     resultsBody.innerHTML = '';
+
+    if (datos.length === 0) {
+        statusMessage.textContent = 'No se han encontrado vulnerabilidades.';
+    }
+    else {
+        statusMessage.textContent = '';
+    }
     var criticas = 0;
     var altas = 0;
     var medias = 0;
@@ -162,7 +181,17 @@ async function obtenerVulnerabilidades(texto = '', severity = '') {
     highCount.textContent = altas;
     mediumCount.textContent = medias;
     lowCount.textContent = bajas;
-   resultsCount.textContent = 'Mostrando ' + datos.length + ' de ' + resultado.total + ' resultados';
+    resultsCount.textContent = 'Mostrando ' + datos.length + ' de ' + resultado.total + ' resultados';
+    }
+    catch (error) {
+        statusMessage.textContent = 'No se han podido cargar las vulnerabilidades. Inténtalo de nuevo.';
+        console.error(error);
+    }
+    finally {
+        searchButton.disabled = false;
+        severitySelect.disabled = false;
+    }
+    
 }
 
 obtenerVulnerabilidades();
