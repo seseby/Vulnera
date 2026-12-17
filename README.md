@@ -24,7 +24,7 @@ de ASIR en La Salle.
 | Target | Estudiantes de informática, técnicos IT y profesionales de ciberseguridad |
 | Alcance | Mundial |
 | Nombre del sitio | Vulnera |
-| Logo | ![Logo](img/logo.svg) |
+| Logo | <img src="img/logo.svg" alt="Logo de Vulnera" width="80"> |
 | Paleta de colores | Fondo (#0F172A), cabecera (#0B1120), primario (#38BDF8), paneles (#1E293B), bordes (#334155) y texto (#FFFFFF) |
 | API externa | European Union Vulnerability Database (EUVD) |
 | Endpoint | https://euvdservices.enisa.europa.eu/api/search |
