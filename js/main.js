@@ -30,16 +30,16 @@ themeToggle.onclick = function () {
 };
 
 menuToggle.onclick = function () {
-    var navLinks = document.querySelectorAll('nav a');
+  var navLinks = document.querySelectorAll("nav a");
 
-    for (var i = 0; i < navLinks.length; i++) {
-        navLinks[i].onclick = function() {
-        nav.classList.remove('open');
-        menuToggle.innerHTML = '☰';
-        menuOpen = false;
-        menuToggle.setAttribute('aria-expanded', 'false');
-        };
-    }
+  for (var i = 0; i < navLinks.length; i++) {
+    navLinks[i].onclick = function () {
+      nav.classList.remove("open");
+      menuToggle.innerHTML = "☰";
+      menuOpen = false;
+      menuToggle.setAttribute("aria-expanded", "false");
+    };
+  }
   if (menuOpen === false) {
     nav.classList.add("open");
     menuToggle.innerHTML = "✕";
