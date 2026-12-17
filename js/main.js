@@ -14,9 +14,17 @@ var mediumCount = document.getElementById("medium-count");
 var lowCount = document.getElementById("low-count");
 var resultsCount = document.getElementById("results-count");
 var statusMessage = document.getElementById("status-message");
+var prevPage = document.getElementById("prev-page");
+var nextPage = document.getElementById("next-page");
+var infoPage = document.getElementById("info-page");
 var darkTheme = true;
 var menuOpen = false;
 var filtersOpen = true;
+var paginaActual = 0;
+var totalPaginas = 0;
+var resultadosPaginas = 0;
+var textoActual = "";
+var severidadActual = "";
 
 themeToggle.onclick = function () {
   if (darkTheme === true) {
@@ -81,16 +89,24 @@ severitySelect.onchange = function () {
   searchForm.requestSubmit();
 };
 
-async function obtenerVulnerabilidades(texto = "", severity = "") {
+async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
   if (searchButton.disabled === true) {
     return;
   }
   statusMessage.textContent = "Cargando vulnerabilidades...";
   searchButton.disabled = true;
   severitySelect.disabled = true;
+  prevPage = true;
+  nextPage = true;
 
   try {
-    var url = "/api/search?page=0&size=50&text=" + encodeURIComponent(texto);
+    var url =
+      "/api/search?page=" +
+      pagina +
+      "&size=" +
+      resultadosPaginas +
+      "&text=" +
+      encodeURIComponent(texto);
 
     if (severity === "critical") {
       url = url + "&fromScore=9&toScore=10";
@@ -167,8 +183,31 @@ async function obtenerVulnerabilidades(texto = "", severity = "") {
     highCount.textContent = altas;
     mediumCount.textContent = medias;
     lowCount.textContent = bajas;
-    resultsCount.textContent =
-      "Mostrando " + datos.length + " de " + resultado.total + " resultados";
+    paginaActual = pagina;
+    textoActual = texto;
+    severidadActual = severity;
+
+    totalPaginas = Math.ceil(resultado.total / resultadosPaginas);
+
+    if (datos.length === 0) {
+      resultsCount.textContent = "0 resultados";
+      infoPage.textContent = "Sin páginas";
+    } else {
+      var primerResultado = paginaActual * resultadosPaginas + 1;
+      var ultimoResultado = primerResultado + datos.length - 1;
+
+      resultsCount.textContent =
+        "Mostrando " +
+        primerResultado +
+        "-" +
+        ultimoResultado +
+        " de " +
+        resultado.total +
+        " resultados";
+
+      infoPage.textContent =
+        "Página " + (paginaActual + 1) + " de " + totalPaginas;
+    }
   } catch (error) {
     statusMessage.textContent =
       "No se han podido cargar las vulnerabilidades. Inténtalo de nuevo.";
@@ -176,6 +215,8 @@ async function obtenerVulnerabilidades(texto = "", severity = "") {
   } finally {
     searchButton.disabled = false;
     severitySelect.disabled = false;
+    prevPage.disabled = paginaActual === 0;
+    nextPage.disabled = paginaActual + 1 >= totalPaginas;
   }
 }
 
