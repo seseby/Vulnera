@@ -104,7 +104,7 @@ nextPage.onclick = async function () {
         await obtenerVulnerabilidades(textoActual, severidadActual, paginaActual + 1);
 
         document.getElementById("vulnerabilidades").scrollIntoView({
-            behavior: "smooth"
+            behavior: "instant"
         });
     }
 };
