@@ -89,15 +89,23 @@ severitySelect.onchange = function () {
   searchForm.requestSubmit();
 };
 
-prevPage.onclick = function () {
+prevPage.onclick = async function () {
     if (paginaActual > 0) {
-        obtenerVulnerabilidades(textoActual, severidadActual, paginaActual - 1);
+        await obtenerVulnerabilidades(textoActual, severidadActual, paginaActual - 1);
+
+        document.getElementById("vulnerabilidades").scrollIntoView({
+            behavior: "smooth"
+        });
     }
 };
 
-nextPage.onclick = function () {
+nextPage.onclick = async function () {
     if (paginaActual + 1 < totalPaginas) {
-        obtenerVulnerabilidades(textoActual, severidadActual, paginaActual + 1);
+        await obtenerVulnerabilidades(textoActual, severidadActual, paginaActual + 1);
+
+        document.getElementById("vulnerabilidades").scrollIntoView({
+            behavior: "smooth"
+        });
     }
 };
 
