@@ -90,23 +90,31 @@ severitySelect.onchange = function () {
 };
 
 prevPage.onclick = async function () {
-    if (paginaActual > 0) {
-        await obtenerVulnerabilidades(textoActual, severidadActual, paginaActual - 1);
+  if (paginaActual > 0) {
+    await obtenerVulnerabilidades(
+      textoActual,
+      severidadActual,
+      paginaActual - 1,
+    );
 
-        document.getElementById("vulnerabilidades").scrollIntoView({
-            behavior: "smooth"
-        });
-    }
+    document.getElementById("vulnerabilidades").scrollIntoView({
+      behavior: "smooth",
+    });
+  }
 };
 
 nextPage.onclick = async function () {
-    if (paginaActual + 1 < totalPaginas) {
-        await obtenerVulnerabilidades(textoActual, severidadActual, paginaActual + 1);
+  if (paginaActual + 1 < totalPaginas) {
+    await obtenerVulnerabilidades(
+      textoActual,
+      severidadActual,
+      paginaActual + 1,
+    );
 
-        document.getElementById("vulnerabilidades").scrollIntoView({
-            behavior: "instant"
-        });
-    }
+    document.getElementById("vulnerabilidades").scrollIntoView({
+      behavior: "instant",
+    });
+  }
 };
 
 async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
@@ -151,24 +159,9 @@ async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
     } else {
       statusMessage.textContent = "";
     }
-    var criticas = 0;
-    var altas = 0;
-    var medias = 0;
-    var bajas = 0;
 
     for (var i = 0; i < datos.length; i++) {
       var severidad = obtenerSeveridad(datos[i].baseScore);
-
-      if (severidad === "Crítica") {
-        criticas++;
-      } else if (severidad === "Alta") {
-        altas++;
-      } else if (severidad === "Media") {
-        medias++;
-      } else if (severidad === "Baja") {
-        bajas++;
-      }
-
       var fila = document.createElement("tr");
       var celdaId = document.createElement("td");
       celdaId.textContent = datos[i].id;
@@ -199,10 +192,9 @@ async function obtenerVulnerabilidades(texto = "", severity = "", pagina = 0) {
       resultsBody.appendChild(fila);
     }
 
-    criticalCount.textContent = criticas;
-    highCount.textContent = altas;
-    mediumCount.textContent = medias;
-    lowCount.textContent = bajas;
+    if (pagina === 0) {
+      await actualizarContadores(texto, severity, resultado.total);
+    }
     paginaActual = pagina;
     textoActual = texto;
     severidadActual = severity;
@@ -257,4 +249,58 @@ function obtenerSeveridad(score) {
     return "Ninguna";
   }
   return "Sin clasificar";
+}
+
+async function obtenerTotal(texto, desde, hasta) {
+  var url = "/api/search?page=0&size=1&text=" + encodeURIComponent(texto);
+
+  url = url + "&fromScore=" + desde + "&toScore=" + hasta;
+
+  var respuesta = await fetch(url);
+
+  if (!respuesta.ok) {
+    throw new Error("Error al obtener el total");
+  }
+
+  var resultado = await respuesta.json();
+
+  return resultado.total;
+}
+
+async function actualizarContadores(texto, severity, total) {
+  criticalCount.textContent = 0;
+  highCount.textContent = 0;
+  mediumCount.textContent = 0;
+  lowCount.textContent = 0;
+
+  if (severity === "critical") {
+    criticalCount.textContent = total;
+  } else if (severity === "high") {
+    highCount.textContent = total;
+  } else if (severity === "medium") {
+    mediumCount.textContent = total;
+  } else if (severity === "low") {
+    lowCount.textContent = total;
+  } else {
+    try {
+      var totales = await Promise.all([
+        obtenerTotal(texto, 9, 10),
+        obtenerTotal(texto, 7, 8.9),
+        obtenerTotal(texto, 4, 6.9),
+        obtenerTotal(texto, 0.1, 3.9),
+      ]);
+
+      criticalCount.textContent = totales[0];
+      highCount.textContent = totales[1];
+      mediumCount.textContent = totales[2];
+      lowCount.textContent = totales[3];
+    } catch (error) {
+      criticalCount.textContent = "N/D";
+      highCount.textContent = "N/D";
+      mediumCount.textContent = "N/D";
+      lowCount.textContent = "N/D";
+
+      console.error(error);
+    }
+  }
 }
