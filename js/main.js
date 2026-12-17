@@ -318,3 +318,35 @@ async function actualizarContadores(texto, severity, total) {
     }
   }
 }
+
+function actualizarNavegacion() {
+  var enlaces = nav.querySelectorAll("a");
+  var seccionActual = "#inicio";
+
+  for (var i = 0; i < enlaces.length; i++) {
+    var seccion = document.querySelector(enlaces[i].getAttribute("href"));
+
+    if (seccion.getBoundingClientRect().top <= 120) {
+      seccionActual = enlaces[i].getAttribute("href");
+    }
+  }
+
+  if (
+    window.scrollY > 0 &&
+    window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2
+  ) {
+    seccionActual = "#informacion";
+  }
+
+  for (var i = 0; i < enlaces.length; i++) {
+    if (enlaces[i].getAttribute("href") === seccionActual) {
+      enlaces[i].setAttribute("aria-current", "location");
+    } else {
+      enlaces[i].removeAttribute("aria-current");
+    }
+  }
+}
+
+window.addEventListener("scroll", actualizarNavegacion);
+window.addEventListener("load", actualizarNavegacion);
