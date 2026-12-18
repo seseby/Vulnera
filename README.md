@@ -16,7 +16,6 @@
 <p align="center">
   <strong><a href="https://vulnera-ble.vercel.app/">Abrir Vulnera</a></strong> ·
   <a href="https://euvd.enisa.europa.eu/">Portal de EUVD</a> ·
-  <a href="https://github.com/seseby/Vulnera/issues">Informar de un problema</a>
 </p>
 
 ![Página de inicio de Vulnera](img/screenshots/inicio.png)
